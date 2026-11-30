@@ -1,0 +1,78 @@
+K-Means Clustering
+==================
+
+k-means clustering is a method of vector quantization, originally from signal processing, that aims to partition n observations into k clusters in which each observation belongs to the cluster with the nearest mean (cluster centers or cluster centroid). This results in a partitioning of the data space into Voronoi cells. k-means clustering minimizes within-cluster variances (squared Euclidean distances), but not regular Euclidean distances, which would be the more difficult Weber problem: the mean optimizes squared errors, whereas only the geometric median minimizes Euclidean distances. For instance, better Euclidean solutions can be found using k-medians and k-medoids.
+The problem is computationally difficult (NP-hard); however, efficient heuristic algorithms converge quickly to a local optimum. These are usually similar to the expectation–maximization algorithm for mixtures of Gaussian distributions via an iterative refinement approach employed by both k-means and Gaussian mixture modeling. They both use cluster centers to model the data; however, k-means clustering tends to find clusters of comparable spatial extent, while the Gaussian mixture model allows clusters to have different shapes.
+The unsupervised k-means algorithm has a loose relationship to the k-nearest neighbor classifier, a popular supervised machine learning technique for classification that is often confused with k-means due to the name. Applying the 1-nearest neighbor classifier to the cluster centers obtained by k-means classifies new data into the existing clusters. This is known as nearest centroid classifier or Rocchio algorithm.
+
+Description
+-----------
+Given a set of observations (x1, x2, ..., xn), where each observation is a d-dimensional real vector, k-means clustering aims to partition the n observations into k (≤ n) sets S = {S1, S2, ..., Sk} so as to minimize the within-cluster sum of squares (WCSS) (i.e. variance). Formally, the objective is to find:
+argmin𝐒∑i=1k∑𝐱∈Si‖𝐱−𝝁i‖2=argmin𝐒∑i=1k|Si|Var⁡Si
+where μi is the mean (also called centroid) of points in Si, i.e.
+𝝁𝒊=1|Si|∑𝐱∈Si𝐱,
+|Si| is the size of Si, and ‖⋅‖ is the usual L2 norm . This is equivalent to minimizing the pairwise squared deviations of points in the same cluster:
+argmin𝐒∑i=1k1|Si|∑𝐱,𝐲∈Si‖𝐱−𝐲‖2
+The equivalence can be deduced from the identity |Si|∑𝐱∈Si‖𝐱−𝝁i‖2=12∑𝐱,𝐲∈Si‖𝐱−𝐲‖2. Since the total variance is constant, this is equivalent to maximizing the sum of squared deviations between points in different clusters (between-cluster sum of squares, BCSS). This deterministic relationship is also related to the law of total variance in probability theory.
+
+History
+-------
+The term "k-means" was first used by James MacQueen in 1967, though the idea goes back to Hugo Steinhaus in 1956. The standard algorithm was first proposed by Stuart Lloyd of Bell Labs in 1957 as a technique for pulse-code modulation, although it was not published as a journal article until 1982. In 1965, Edward W. Forgy published essentially the same method, which is why it is sometimes referred to as the Lloyd–Forgy algorithm.
+
+Early applications of the k-means algorithm were primarily found in signal processing and data compression, particularly in the context of vector quantization. Lloyd's work at Bell Labs focused on representing analog signals using a limited set of discrete values, where clustering was used to reduce the amount of data required while preserving signal quality.
+As computing power increased, k-means clustering became widely used in pattern recognition and statistical classification due to its simplicity and computational efficiency. It was later adopted in early machine learning and data analysis tasks involving large datasets.
+Despite its widespread use, limitations such as sensitivity to initial centroid placement and difficulty handling non-spherical clusters were recognized early on, motivating the development of improved clustering methods and initialization techniques.
+Numerous extensions of k-means have since been developed to address limitations of the original algorithm, including methods such as fuzzy c-means, which allows data points to belong to multiple clusters with varying degrees of membership, and kernel k-means, which uses kernel functions to identify non-linearly separable clusters.
+
+Standard algorithm (naive k-means)
+----------------------------------
+The most common algorithm uses an iterative refinement technique. Due to its ubiquity, it is often called "the k-means algorithm"; it is also referred to as Lloyd's algorithm, particularly in the computer science community. It is sometimes also referred to as "naïve k-means", because there exist much faster alternatives.
+Given an initial set of k means m1(1), ..., mk(1) (see below), the algorithm proceeds by alternating between two steps:
+
+Assignment step: Assign each observation to the cluster with the nearest mean (centroid): that with the least squared Euclidean distance. (Mathematically, this means partitioning the observations according to the Voronoi diagram generated by the means.) Si(t)={xp:‖xp−mi(t)‖2≤‖xp−mj(t)‖2 ∀j,1≤j≤k}, where each xp is assigned to exactly one S(t), even if it could be assigned to two or more of them.
+Update step: Recalculate means (centroids) for observations assigned to each cluster. This is also called refitting. mi(t+1)=1|Si(t)|∑xj∈Si(t)xj
+The objective function in k-means is the WCSS (within cluster sum of squares). After each iteration, the WCSS monotonically decreases, giving a nonnegative monotonically decreasing sequence. This guarantees that the k-means always converges, but not necessarily to the global optimum.
+The algorithm has converged when the assignments no longer change or equivalently, when the WCSS has become stable. The algorithm is not guaranteed to find the optimal cluster assignment.
+The algorithm is often presented as assigning objects to the nearest cluster by distance. Using a different distance function other than (squared) Euclidean distance may prevent the algorithm from converging. Various modifications of k-means such as spherical k-means and k-medoids have been proposed to allow using other distance measures.
+
+Pseudocode
+The below pseudocode outlines the implementation of the standard k-means clustering algorithm. Initialization of centroids, distance metric between points and centroids, and the calculation of new centroids are design choices and will vary with different implementations. In this example pseudocode, distance() returns the distance between the specified points.
+
+function kmeans(k, points) is
+    // Initialize centroids
+    centroids ← list of k starting centroids
+    converged ← false
+
+    while converged == false do
+        // Create empty clusters
+        clusters ← list of k empty lists
+
+        // Assign each point to the nearest centroid
+        for i ← 0 to length(points) - 1 do
+            point ← points[i]
+            closestIndex ← 0
+            minDistance ← distance(point, centroids[0])
+            for j ← 1 to k - 1 do
+                d ← distance(point, centroids[j])
+                if d < minDistance THEN
+                    minDistance ← d
+                    closestIndex ← j
+            clusters[closestIndex].append(point)
+
+        // Recalculate centroids as the mean of each cluster
+        newCentroids ← empty list
+        for i ← 0 to k - 1 do
+            newCentroid ← calculateCentroid(clusters[i])
+            newCentroids.append(newCentroid)
+
+        // Check for convergence
+        if newCentroids == centroids THEN
+            converged ← true
+        else
+            centroids ← newCentroids
+
+    return clusters
+
+Initialization methods
+----------------------
+Commonly used initialization methods are Forgy and Random Partition. The Forgy method randomly chooses k observations from the dataset and uses these as the initial means. The Random Partition method first randomly assigns a cluster to each observation and then proceeds to the update step, thus computing the initial mean to be the centroid of the cluster's randomly assigned points. The Forgy method tends to spread the initial means out, while Random Partition places all of them close to the center of the data set. According to Hamerly et al., the Random Partition method is generally preferable for algorithms such as the k-harmonic means and fuzzy k-means. For expectation maximization and standard k-means algorithms, the Forgy method of initialization is preferable. A comprehensive study by Celebi et al., however, found that popular initialization methods such as Forgy, Random Partition, and Maximin often perform poorly, whereas Bradley and Fayyad's approach performs "consistently" in "the best group" and k-means++ performs "generally well".
