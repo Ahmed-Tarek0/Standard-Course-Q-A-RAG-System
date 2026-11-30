@@ -1,0 +1,15 @@
+[server]
+headless = true
+runOnSave = false
+# The data folder does not change while the app runs, so file watching is not needed.
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#2a78d6"
+
+[logger]
+level = "warning"

@@ -1,0 +1,27 @@
+# Core app: Streamlit UI, vector database, embeddings, LLM client, file loaders
+streamlit==1.67.0
+chromadb==1.5.9
+sentence-transformers==6.3.0
+torch==2.15.0
+transformers==5.24.1
+google-genai==3.6.1
+pymupdf==2.2
+python-docx==1.2.0
+pandas==3.1.1
+numpy==2.5.5
+python-dotenv==1.2.4
+requests==2.34.2
+
+# Notebook, plots and evaluation
+scikit-learn==1.9.1
+matplotlib==3.11.2
+jupyter==1.1.1
+ipykernel==7.4.0
+nbconvert==7.17.2
+nbformat==5.11.1
+
+# Tests
+pytest==9.2.0
+
+# Only needed to regenerate the course files (scripts/prepare_data.py)
+reportlab==5.1.2

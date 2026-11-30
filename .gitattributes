@@ -1,0 +1,2 @@
+# Keep the course files byte-identical on every OS (the index fingerprint hashes them).
+data/** -text

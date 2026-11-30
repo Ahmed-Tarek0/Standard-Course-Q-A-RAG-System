@@ -1,0 +1,8 @@
+.venv/
+.git/
+chroma_db/
+.env
+.streamlit/secrets.toml
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

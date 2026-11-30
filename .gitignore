@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project
+# Vector index (rebuilt on the first run)
+chroma_db/
+# Local settings
+.claude/
