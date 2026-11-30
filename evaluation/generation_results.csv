@@ -1,0 +1,48 @@
+course,question,answerable,refused,correct_behaviour,cites_expected_file,n_citations,support,provider,error,answer
+machine_learning,What is overfitting in machine learning?,True,False,True,True,3,0.86,gemini (gemini-3.5-flash-lite),,"Based on the course materials, overfitting occurs when:
+
+* A mathematical model corresponds too closely or exactly to a particular set of data, causing it to fail to fit additional data or predict future observations reliably [1].
+* A model ""memorizes"" the training data rather than ""learning"" to generalize from a trend [3].
+* The model contains more parameters than can be justified by the data, unknowingly extracting residual variation (noise) as underlying model structure [1]. 
+
+It is related to the complexity of the model and how well it is optimized during training [2][3]."
+machine_learning,How does the standard k-means algorithm assign points and update the centroids?,True,False,True,True,2,0.73,gemini (gemini-3.5-flash-lite),,"Based on the course materials, the standard k-means algorithm performs the assignment and update steps as follows:
+
+* **Assignment step:** Each point (or observation) is assigned to the nearest centroid (the cluster with the least squared Euclidean distance) [1][4]. 
+* **Update step:** The centroids are recalculated as the mean of the observations assigned to each cluster [1][4]."
+machine_learning,What is a random forest?,True,False,True,True,1,0.83,gemini (gemini-3.5-flash-lite),,"* A random forest (or random decision forest) is an ensemble learning method used for classification, regression, and other tasks [1].
+* It operates by creating a multitude of decision trees during the training process [1].
+* For classification tasks, the final output is determined by the class selected by the majority of the trees [1]."
+machine_learning,What are the three broad categories of machine learning approaches?,True,False,True,True,1,0.7,gemini (gemini-3.5-flash-lite),,"Based on the course materials, machine learning approaches are traditionally divided into three broad categories:
+
+* **Supervised learning**: The computer receives example inputs and desired outputs from a ""teacher"" to learn a rule that maps inputs to outputs [1].
+* **Unsupervised learning**: The learning algorithm receives no labels and works independently to find structure, hidden patterns, or perform feature learning in the input [1].
+* The text mentions that approaches are divided into three broad categories corresponding to learning paradigms [1], but it only explicitly names and details supervised and unsupervised learning [1]. (The rest is not covered in the course materials.)"
+machine_learning,What is the default learning rate of the Adam optimizer?,False,True,True,,0,0.33,gemini (gemini-3.5-flash-lite),,I could not find this in the course materials.
+python_programming,What does the range() function return?,True,False,True,True,2,0.61,gemini (gemini-3.5-flash-lite),,"Based on the course materials, the `range()` function returns an object with the following characteristics:
+
+* It generates arithmetic progressions [2].
+* It behaves in many ways as if it were a list, although it is not actually a list [1]. 
+* It returns the successive items of the desired sequence when you iterate over it without actually creating the full list, which saves space [1]."
+python_programming,How can I use a list as a queue efficiently?,True,False,True,True,2,0.83,gemini (gemini-3.5-flash-lite),,"* You cannot use a standard list efficiently as a queue because inserts or pops from the beginning of a list are slow [1]. 
+* To implement a queue efficiently, you should use `collections.deque`, which was designed to have fast appends and pops from both ends [1][2]."
+python_programming,What is a generator in Python?,True,False,True,True,3,0.85,gemini (gemini-3.5-flash-lite),,"In Python, the term **generator** is used informally to mean either:
+* A generator function [1]
+* A generator iterator [1]
+
+While formal terms exist, using ""generator"" alone is almost always sufficient in practice [1]. Additionally, Python features a **generator expression**, which is a more general expression than a list comprehension that returns an iterator [2][3]."
+python_programming,Who created Python and when was Python 3.0 released?,True,False,True,True,2,0.86,gemini (gemini-3.5-flash-lite),,"* Python was created by Guido van Rossum [1].
+* Python 3.0 was released on 3 December 2008 [4]."
+python_programming,How does the asyncio event loop schedule coroutines?,False,True,True,,0,0.33,gemini (gemini-3.5-flash-lite),,I could not find this in the course materials.
+databases_sql,What does the isolation property of ACID transactions guarantee?,True,False,True,True,1,1.0,gemini (gemini-3.5-flash-lite),,"Isolation ensures that the concurrent execution of transactions leaves the database in the same state that would have been obtained if the transactions were executed sequentially [2]. It is the main goal of concurrency control, and depending on the isolation level used, the effects of an incomplete transaction might not be visible to other transactions [2]."
+databases_sql,What is the third normal form (3NF)?,True,False,True,True,1,0.95,gemini (gemini-3.5-flash-lite),,"* Third normal form (3NF) is a level of database normalization defined by Edgar F. Codd [1].
+* A relation or table is in 3NF if it is in second normal form and lacks non-key dependencies [1].
+* This means no non-prime attribute is functionally dependent on any other non-prime attribute [1]."
+databases_sql,What is a foreign key?,True,False,True,True,1,0.82,gemini (gemini-3.5-flash-lite),,"Based on the course materials, a foreign key is:
+
+* A set of attributes in a table that refers to the primary key of another table, thereby linking the two tables [1].
+* Subject to an inclusion dependency constraint, meaning the tuples of the foreign key attributes in one relation must also exist in another relation, and those attributes must be a candidate key in that other relation [1].
+* In other words, a set of attributes that references a candidate key [1]."
+databases_sql,When did SQL become an ANSI and ISO standard?,True,False,True,True,2,0.86,gemini (gemini-3.5-flash-lite),,"SQL became an American National Standards Institute (ANSI) standard in 1986 [1][2]. It became a standard of the International Organization for Standardization (ISO) in 1987 [2] (though passage [1] notes that ANSI and ISO standard groups officially adopted the ""Database Language SQL"" language definition in 1986 [1])."
+databases_sql,What is the default port number of a PostgreSQL server?,False,True,True,,0,0.0,gemini (gemini-3.5-flash-lite),,I could not find this in the course materials.
+off-topic,Who won the FIFA World Cup in 2018?,False,True,True,,0,,,,I could not find this in the course materials.

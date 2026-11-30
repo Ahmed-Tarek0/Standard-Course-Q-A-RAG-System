@@ -1,0 +1,17 @@
+course,question,answerable,expected,top1_file,top1_score,rank,hit@1,hit@3,hit@4,hit@5
+machine_learning,What is overfitting in machine learning?,True,"supervised_learning_lecture.docx, ml_foundations.pdf",supervised_learning_lecture.docx,0.8542,1.0,True,True,True,True
+machine_learning,How does the standard k-means algorithm assign points and update the centroids?,True,kmeans_clustering_notes.txt,kmeans_clustering_notes.txt,0.8203,1.0,True,True,True,True
+machine_learning,What is a random forest?,True,ml_glossary.csv,ml_glossary.csv,0.9066,1.0,True,True,True,True
+machine_learning,What are the three broad categories of machine learning approaches?,True,ml_foundations.pdf,ml_foundations.pdf,0.8095,1.0,True,True,True,True
+machine_learning,What is the default learning rate of the Adam optimizer?,False,(not in materials),ml_foundations.pdf,0.6498,,False,False,False,False
+python_programming,What does the range() function return?,True,python_control_flow.txt,python_control_flow.txt,0.7489,1.0,True,True,True,True
+python_programming,How can I use a list as a queue efficiently?,True,python_data_structures.docx,python_data_structures.docx,0.8214,1.0,True,True,True,True
+python_programming,What is a generator in Python?,True,python_glossary.csv,python_glossary.csv,0.8248,1.0,True,True,True,True
+python_programming,Who created Python and when was Python 3.0 released?,True,python_language_overview.pdf,python_language_overview.pdf,0.8213,1.0,True,True,True,True
+python_programming,How does the asyncio event loop schedule coroutines?,False,(not in materials),python_data_structures.docx,0.6248,,False,False,False,False
+databases_sql,What does the isolation property of ACID transactions guarantee?,True,acid_transactions.txt,acid_transactions.txt,0.7884,1.0,True,True,True,True
+databases_sql,What is the third normal form (3NF)?,True,database_normalization_notes.docx,database_normalization_notes.docx,0.8721,1.0,True,True,True,True
+databases_sql,What is a foreign key?,True,sql_glossary.csv,sql_glossary.csv,0.8876,1.0,True,True,True,True
+databases_sql,When did SQL become an ANSI and ISO standard?,True,sql_language_overview.pdf,sql_language_overview.pdf,0.8168,1.0,True,True,True,True
+databases_sql,What is the default port number of a PostgreSQL server?,False,(not in materials),sql_language_overview.pdf,0.643,,False,False,False,False
+off-topic,Who won the FIFA World Cup in 2018?,False,(not in materials),ml_foundations.pdf,0.4794,,False,False,False,False
