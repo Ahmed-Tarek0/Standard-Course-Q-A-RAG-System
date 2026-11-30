@@ -30,6 +30,24 @@ and shows the sources for every answer.
 | Retriever | Cosine top-k (default 4), course filter, minimum similarity 0.60 |
 | LLM | Google Gemini `gemini-3.5-flash-lite` (backup model `gemini-3.5-flash`) |
 
+## How to use
+
+1. Choose a course in the sidebar, or "All courses" to search the three built-in courses.
+2. Type a question in the chat box.
+3. Read the answer and open "Sources" under it to see the file, page or row, and the matching text.
+
+Example questions that the course materials answer:
+
+- What is a foreign key? (Databases & SQL)
+- What does the range() function return? (Python Programming)
+- What are the three broad categories of machine learning approaches? (Machine Learning)
+
+A question that is not in the materials, such as "What is the default port number of a PostgreSQL server?",
+gets the answer "I could not find this in the course materials."
+
+To ask about your own files, add them with the uploader in the sidebar, pick "My files" in the course
+selector, and then ask your questions.
+
 ## Architecture
 
 ```
@@ -109,7 +127,12 @@ Generation (top-k = 4, course filter on):
 | Answers citing the expected file | 12 / 12 |
 | Not-in-materials questions refused | 4 / 4 |
 | Overall correct | 16 / 16 |
-| Mean support score (answer words found in the retrieved text) | 0.82 |
+| Mean support score | 0.82 |
+
+The support score is the share of answer words that also appear in the retrieved text. It is a rough check
+that the answers stay close to the sources.
+
+<details><summary>All 16 test questions</summary>
 
 | Course | Question | Expected source | Result |
 |---|---|---|---|
@@ -130,7 +153,10 @@ Generation (top-k = 4, course filter on):
 | Databases & SQL | What is the default port number of a PostgreSQL server? | not in materials | refused |
 | Off-topic | Who won the FIFA World Cup in 2018? | not in materials | refused (below threshold) |
 
-The answers were also checked by hand: they restate the retrieved passages and cite them.
+</details>
+
+The test set has only 16 questions, so these scores show that the pipeline works on these materials, not
+that it does well on a broad benchmark.
 
 Limitations: the test set is small; on-topic questions that are not covered pass the similarity threshold, so
 refusing them depends on the LLM; a long list can be split across two chunks. Possible improvements are hybrid
@@ -155,6 +181,8 @@ The app needs a Gemini API key (free at https://aistudio.google.com/apikey). It 
 3. a `.env` file (copy `.env.example`)
 
 `.env` and `.streamlit/secrets.toml` are git-ignored. `LLM_PROVIDER` and `LLM_FALLBACKS` are read the same way.
+The key is free to create. Without a key, the app tries a local model if one is installed, which is slower
+and gives weaker answers.
 
 ```bash
 streamlit run app.py
